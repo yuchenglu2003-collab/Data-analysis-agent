@@ -1,0 +1,81 @@
+{
+  "run_id": "20260712_191608",
+  "task_id": "清洗数据_处理缺失值_异常值_确保数据质量",
+  "task_file": null,
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_191608/data1.csv"
+  ],
+  "current_step": "report",
+  "completed_steps": [
+    "profile",
+    "clean",
+    "report"
+  ],
+  "plan": [
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {
+        "drop_duplicates": true,
+        "handle_missing": true,
+        "handle_outliers": true,
+        "positive_threshold": 4
+      }
+    },
+    {
+      "id": "report",
+      "tool": "llm_render_report",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    }
+  ],
+  "artifacts": {
+    "schema_summary": "/Users/lyc/Desktop/美团ai-agent/logs/runs/20260712_191608/schema_summary.json",
+    "clean_data": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗数据_处理缺失值_异常值_确保数据质量_clean.parquet",
+    "clean_csv": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗数据_处理缺失值_异常值_确保数据质量_clean.csv",
+    "report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗数据_处理缺失值_异常值_确保数据质量_20260712_191608/report.md",
+    "report_bundle": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗数据_处理缺失值_异常值_确保数据质量_20260712_191608",
+    "clean_data_download": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗数据_处理缺失值_异常值_确保数据质量_20260712_191608/clean_data.csv"
+  },
+  "metrics": {
+    "table_count": 1,
+    "primary_rows": 32483,
+    "primary_cols": 14,
+    "primary_table_kind": "reviews",
+    "raw_rows": 32483,
+    "clean_row_count": 26819,
+    "dropped_rows": 5664,
+    "dropped_after_dedup": 22,
+    "dropped_na_rows": 5633,
+    "non_null_rate_score": 1.0,
+    "non_null_rate_content": 1.0,
+    "score_mean": 3.9832954248853425,
+    "score_std": 0.9711240946306003,
+    "report_chars": 4053,
+    "figure_count": 0,
+    "report_source": "llm"
+  },
+  "errors": [],
+  "human_gates": [],
+  "feasibility": "feasible",
+  "status": "DONE",
+  "llm_model": "deepseek-chat",
+  "plan_source": "llm",
+  "report_source": "llm",
+  "llm_usage": {
+    "calls": 3,
+    "prompt_tokens": 4099,
+    "completion_tokens": 996
+  }
+}

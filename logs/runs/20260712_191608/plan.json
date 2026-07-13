@@ -1,0 +1,111 @@
+{
+  "task_id": "clean_data_task",
+  "feasibility": "feasible",
+  "notes": [
+    "数",
+    "据",
+    "包",
+    "含",
+    "缺",
+    "失",
+    "值",
+    "（",
+    "s",
+    "t",
+    "a",
+    "r",
+    "s",
+    "列",
+    "缺",
+    "失",
+    "率",
+    "1",
+    "7",
+    ".",
+    "3",
+    "5",
+    "%",
+    "）",
+    "和",
+    "异",
+    "常",
+    "值",
+    "（",
+    "c",
+    "o",
+    "m",
+    "m",
+    "e",
+    "n",
+    "t",
+    "_",
+    "s",
+    "t",
+    "a",
+    "r",
+    "为",
+    "s",
+    "m",
+    "l",
+    "-",
+    "s",
+    "t",
+    "r",
+    "4",
+    "0",
+    "）",
+    "，",
+    "需",
+    "清",
+    "洗",
+    "。",
+    "可",
+    "用",
+    "工",
+    "具",
+    "满",
+    "足",
+    "需",
+    "求",
+    "。"
+  ],
+  "steps": [
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {
+        "drop_duplicates": true,
+        "handle_missing": true,
+        "handle_outliers": true,
+        "positive_threshold": 4
+      }
+    },
+    {
+      "id": "report",
+      "tool": "llm_render_report",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

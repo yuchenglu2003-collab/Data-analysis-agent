@@ -1,0 +1,25 @@
+{
+  "calls": 2,
+  "prompt_tokens": 2435,
+  "completion_tokens": 457,
+  "records": [
+    {
+      "stage": "task_parser",
+      "model": "deepseek-chat",
+      "prompt_tokens": 1263,
+      "completion_tokens": 203,
+      "latency_ms": 3012,
+      "ok": true,
+      "error": null
+    },
+    {
+      "stage": "planner",
+      "model": "deepseek-chat",
+      "prompt_tokens": 1172,
+      "completion_tokens": 254,
+      "latency_ms": 2904,
+      "ok": true,
+      "error": null
+    }
+  ]
+}

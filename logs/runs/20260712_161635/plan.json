@@ -1,0 +1,48 @@
+{
+  "task_id": "对数据进行清洗",
+  "feasibility": "feasible",
+  "notes": [],
+  "steps": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "profile",
+        "clean"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

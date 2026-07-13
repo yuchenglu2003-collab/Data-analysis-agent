@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "artifact_prefix:score_distribution",
+      "passed": true,
+      "detail": "{'score_distribution': '/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_score_distribution.html'}"
+    },
+    {
+      "name": "metric_gte:non_null_rate_score",
+      "passed": true,
+      "detail": "got=1.0, need>=0.95"
+    },
+    {
+      "name": "artifact:report",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/eda_wordcloud_report.md"
+    },
+    {
+      "name": "artifact:clean_data",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/data/clean/eda_wordcloud_clean.parquet"
+    },
+    {
+      "name": "clean_row_count>0",
+      "passed": true,
+      "detail": "20"
+    }
+  ],
+  "warnings": []
+}

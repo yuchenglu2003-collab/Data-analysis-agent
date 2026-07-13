@@ -1,0 +1,14 @@
+{
+  "missing_packages": 0,
+  "table_count": 1,
+  "primary_rows": 32483,
+  "primary_cols": 14,
+  "primary_table_kind": "reviews",
+  "raw_rows": 32483,
+  "clean_row_count": 8,
+  "dropped_rows": 32475,
+  "dropped_na_rows": 0,
+  "non_null_rate_score": 1.0,
+  "score_mean": 4.125,
+  "score_std": 0.9270248108869579
+}

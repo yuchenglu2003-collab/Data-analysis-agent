@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "artifact_prefix:score_distribution",
+      "passed": true,
+      "detail": "{'score_distribution': '/Users/lyc/Desktop/美团ai-agent/artifacts/figures/清洗并做eda和词云_score_distribution.html'}"
+    },
+    {
+      "name": "artifact:report",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗并做eda和词云_20260712_162422/report.md"
+    },
+    {
+      "name": "artifact:clean_data",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗并做eda和词云_clean.parquet"
+    },
+    {
+      "name": "clean_row_count>0",
+      "passed": true,
+      "detail": "20"
+    }
+  ],
+  "warnings": []
+}

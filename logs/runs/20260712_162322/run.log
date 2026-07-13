@@ -1,0 +1,19 @@
+2026-07-12 16:23:22,008 [INFO] 开始任务 task_id=清洗一下数据并进行词云分析 run_id=20260712_162322
+2026-07-12 16:23:22,323 [WARNING] 部分可行，将降级执行: ["产出「EDA分布图与时序图」缺少字段: ['review_time']", "产出「词云与关键词结论」缺少字段: ['content']"]
+2026-07-12 16:23:22,324 [INFO] 执行步骤 setup -> setup_check args={}
+2026-07-12 16:23:22,328 [INFO] 步骤 setup 完成 success=True elapsed_ms=3 msg=环境检查完成
+2026-07-12 16:23:22,330 [INFO] 执行步骤 profile -> data_profile args={}
+2026-07-12 16:23:22,634 [INFO] 步骤 profile 完成 success=True elapsed_ms=303 msg=已探查 1 张表
+2026-07-12 16:23:22,637 [INFO] 执行步骤 clean -> clean_table args={}
+2026-07-12 16:23:22,918 [INFO] 步骤 clean 完成 success=True elapsed_ms=279 msg=清洗完成: 32483 -> 8
+2026-07-12 16:23:22,918 [INFO] 执行步骤 plot -> plot_distributions args={}
+2026-07-12 16:23:22,948 [INFO] 步骤 plot 完成 success=True elapsed_ms=29 msg=生成 2 张分布图
+2026-07-12 16:23:22,949 [INFO] 执行步骤 timeseries -> eda_timeseries args={}
+2026-07-12 16:23:22,951 [INFO] 步骤 timeseries 完成 success=False elapsed_ms=1 msg=缺少 review_time 字段，跳过时序分析
+2026-07-12 16:23:22,951 [WARNING] 步骤失败，重试 1/2: 缺少 review_time 字段，跳过时序分析
+2026-07-12 16:23:22,951 [INFO] 执行步骤 timeseries -> eda_timeseries args={}
+2026-07-12 16:23:22,953 [INFO] 步骤 timeseries 完成 success=False elapsed_ms=1 msg=缺少 review_time 字段，跳过时序分析
+2026-07-12 16:23:22,953 [WARNING] 步骤失败，重试 2/2: 缺少 review_time 字段，跳过时序分析
+2026-07-12 16:23:22,953 [INFO] 执行步骤 timeseries -> eda_timeseries args={}
+2026-07-12 16:23:22,955 [INFO] 步骤 timeseries 完成 success=False elapsed_ms=0 msg=缺少 review_time 字段，跳过时序分析
+2026-07-12 16:23:22,955 [ERROR] 步骤失败且超过重试: timeseries 缺少 review_time 字段，跳过时序分析

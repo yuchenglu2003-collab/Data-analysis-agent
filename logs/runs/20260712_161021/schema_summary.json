@@ -1,0 +1,67 @@
+{
+  "tables": [
+    {
+      "path": "/Users/lyc/Desktop/美团ai-agent/data/raw/sample_reviews.csv",
+      "rows": 20,
+      "columns": [
+        "review_id",
+        "shop_id",
+        "user_id",
+        "score",
+        "content",
+        "review_time"
+      ],
+      "dtypes": {
+        "review_id": "str",
+        "shop_id": "str",
+        "user_id": "str",
+        "score": "int64",
+        "content": "str",
+        "review_time": "str"
+      },
+      "null_rates": {
+        "review_id": 0.0,
+        "shop_id": 0.0,
+        "user_id": 0.0,
+        "score": 0.0,
+        "content": 0.0,
+        "review_time": 0.0
+      },
+      "sample_rows": [
+        {
+          "review_id": "r001",
+          "shop_id": "s01",
+          "user_id": "u01",
+          "score": 5,
+          "content": "味道很好，服务态度热情，环境干净舒适，还会再来",
+          "review_time": "2024-01-03"
+        },
+        {
+          "review_id": "r002",
+          "shop_id": "s01",
+          "user_id": "u02",
+          "score": 4,
+          "content": "菜品不错，上菜有点慢，总体满意",
+          "review_time": "2024-01-05"
+        },
+        {
+          "review_id": "r003",
+          "shop_id": "s02",
+          "user_id": "u03",
+          "score": 2,
+          "content": "口味一般，服务很差，等了很久，不会再来",
+          "review_time": "2024-01-06"
+        }
+      ],
+      "mapped_columns": {
+        "review_id": "review_id",
+        "shop_id": "shop_id",
+        "user_id": "user_id",
+        "score": "score",
+        "content": "content",
+        "review_time": "review_time"
+      },
+      "table_kind": "reviews"
+    }
+  ]
+}

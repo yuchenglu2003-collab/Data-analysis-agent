@@ -1,0 +1,125 @@
+{
+  "run_id": "20260712_162317",
+  "task_id": "清洗一下数据并进行词云分析",
+  "task_file": null,
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_162317/data1.csv"
+  ],
+  "current_step": "timeseries",
+  "completed_steps": [
+    "setup",
+    "profile",
+    "clean",
+    "plot"
+  ],
+  "plan": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "plot",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "timeseries",
+      "tool": "eda_timeseries",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "tokenize",
+      "tool": "tokenize_jieba",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "wordcloud",
+      "tool": "make_wordcloud",
+      "depends_on": [
+        "tokenize"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "timeseries",
+        "tokenize",
+        "wordcloud"
+      ],
+      "args": {}
+    }
+  ],
+  "artifacts": {
+    "setup_report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗一下数据并进行词云分析_setup_check.md",
+    "schema_summary": "/Users/lyc/Desktop/美团ai-agent/logs/runs/20260712_162317/schema_summary.json",
+    "clean_data": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗一下数据并进行词云分析_clean.parquet",
+    "clean_csv": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗一下数据并进行词云分析_clean.csv",
+    "score_distribution": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/清洗一下数据并进行词云分析_score_distribution.html",
+    "shop_review_count": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/清洗一下数据并进行词云分析_shop_review_count.html"
+  },
+  "metrics": {
+    "missing_packages": 0,
+    "table_count": 1,
+    "primary_rows": 32483,
+    "primary_cols": 14,
+    "primary_table_kind": "reviews",
+    "raw_rows": 32483,
+    "clean_row_count": 8,
+    "dropped_rows": 32475,
+    "dropped_na_rows": 0,
+    "non_null_rate_score": 1.0,
+    "score_mean": 4.125,
+    "score_std": 0.9270248108869579,
+    "score_unique": 3,
+    "shop_count": 8
+  },
+  "errors": [
+    {
+      "step": "timeseries",
+      "attempt": 1,
+      "error": "缺少 review_time 字段，跳过时序分析"
+    },
+    {
+      "step": "timeseries",
+      "attempt": 2,
+      "error": "缺少 review_time 字段，跳过时序分析"
+    },
+    {
+      "step": "timeseries",
+      "attempt": 3,
+      "error": "缺少 review_time 字段，跳过时序分析"
+    }
+  ],
+  "human_gates": [],
+  "feasibility": "partial",
+  "status": "EXECUTE"
+}

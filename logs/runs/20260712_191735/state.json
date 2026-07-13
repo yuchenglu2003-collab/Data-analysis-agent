@@ -1,0 +1,129 @@
+{
+  "run_id": "20260712_191735",
+  "task_id": "对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势",
+  "task_file": null,
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_191735/data1.csv"
+  ],
+  "current_step": "step6",
+  "completed_steps": [
+    "step1",
+    "step2",
+    "step3",
+    "step4",
+    "step5",
+    "step6"
+  ],
+  "plan": [
+    {
+      "id": "step1",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "step2",
+      "tool": "data_profile",
+      "depends_on": [
+        "step1"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step3",
+      "tool": "clean_table",
+      "depends_on": [
+        "step2"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step4",
+      "tool": "eda_timeseries",
+      "depends_on": [
+        "step3"
+      ],
+      "args": {
+        "time_column": "comment_time",
+        "value_column": "stars",
+        "aggregation": "mean",
+        "frequency": "month"
+      }
+    },
+    {
+      "id": "step5",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "step3"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step6",
+      "tool": "llm_render_report",
+      "depends_on": [
+        "step4",
+        "step5"
+      ],
+      "args": {}
+    }
+  ],
+  "artifacts": {
+    "setup_report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_setup_check.md",
+    "schema_summary": "/Users/lyc/Desktop/美团ai-agent/logs/runs/20260712_191735/schema_summary.json",
+    "clean_data": "/Users/lyc/Desktop/美团ai-agent/data/clean/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_clean.parquet",
+    "clean_csv": "/Users/lyc/Desktop/美团ai-agent/data/clean/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_clean.csv",
+    "reviews_over_time": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_reviews_over_time.html",
+    "reviews_over_time_png": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_reviews_over_time.png",
+    "score_over_time": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_score_over_time.html",
+    "score_over_time_png": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_score_over_time.png",
+    "score_distribution": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_score_distribution.html",
+    "score_distribution_png": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_score_distribution.png",
+    "shop_review_count": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_shop_review_count.html",
+    "shop_review_count_png": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_shop_review_count.png",
+    "content_length_distribution": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_content_length_distribution.html",
+    "content_length_distribution_png": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_content_length_distribution.png",
+    "report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_20260712_191735/report.md",
+    "report_bundle": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_20260712_191735",
+    "clean_data_download": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_20260712_191735/clean_data.csv"
+  },
+  "metrics": {
+    "missing_packages": 0,
+    "api_key_ok": 1,
+    "table_count": 1,
+    "primary_rows": 32483,
+    "primary_cols": 14,
+    "primary_table_kind": "reviews",
+    "raw_rows": 32483,
+    "clean_row_count": 26819,
+    "dropped_rows": 5664,
+    "dropped_after_dedup": 22,
+    "dropped_na_rows": 5633,
+    "non_null_rate_score": 1.0,
+    "non_null_rate_content": 1.0,
+    "score_mean": 3.9832954248853425,
+    "score_std": 0.9711240946306003,
+    "timeseries_days": 3125,
+    "timeseries_start": "2009-08-31",
+    "timeseries_end": "2018-09-27",
+    "score_unique": 5,
+    "shop_count": 8,
+    "content_len_mean": 140.26179201312502,
+    "content_len_median": 103.0,
+    "report_chars": 5341,
+    "figure_count": 5,
+    "report_source": "llm"
+  },
+  "errors": [],
+  "human_gates": [],
+  "feasibility": "feasible",
+  "status": "DONE",
+  "llm_model": "deepseek-chat",
+  "plan_source": "llm",
+  "report_source": "llm",
+  "llm_usage": {
+    "calls": 3,
+    "prompt_tokens": 4281,
+    "completion_tokens": 1652
+  }
+}

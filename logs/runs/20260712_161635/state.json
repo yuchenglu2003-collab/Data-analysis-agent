@@ -1,0 +1,75 @@
+{
+  "run_id": "20260712_161635",
+  "task_id": "对数据进行清洗",
+  "task_file": null,
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_161635/data1.csv"
+  ],
+  "current_step": "report",
+  "completed_steps": [
+    "setup",
+    "profile",
+    "clean",
+    "report"
+  ],
+  "plan": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "profile",
+        "clean"
+      ],
+      "args": {}
+    }
+  ],
+  "artifacts": {
+    "setup_report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对数据进行清洗_setup_check.md",
+    "schema_summary": "/Users/lyc/Desktop/美团ai-agent/logs/runs/20260712_161635/schema_summary.json",
+    "clean_data": "/Users/lyc/Desktop/美团ai-agent/data/clean/对数据进行清洗_clean.parquet",
+    "clean_csv": "/Users/lyc/Desktop/美团ai-agent/data/clean/对数据进行清洗_clean.csv",
+    "report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对数据进行清洗_report.md",
+    "metrics_json": "/Users/lyc/Desktop/美团ai-agent/artifacts/metrics/对数据进行清洗_metrics.json"
+  },
+  "metrics": {
+    "missing_packages": 0,
+    "table_count": 1,
+    "primary_rows": 32483,
+    "primary_cols": 14,
+    "primary_table_kind": "reviews",
+    "raw_rows": 32483,
+    "clean_row_count": 8,
+    "dropped_rows": 32475,
+    "dropped_na_rows": 0,
+    "non_null_rate_score": 1.0,
+    "score_mean": 4.125,
+    "score_std": 0.9270248108869579,
+    "report_chars": 941
+  },
+  "errors": [],
+  "human_gates": [],
+  "feasibility": "feasible",
+  "status": "DONE"
+}

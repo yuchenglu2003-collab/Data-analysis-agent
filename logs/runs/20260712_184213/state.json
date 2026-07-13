@@ -1,0 +1,26 @@
+{
+  "run_id": "20260712_184213",
+  "task_id": "pending_llm_parse",
+  "task_file": null,
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_184213/data1.csv"
+  ],
+  "current_step": null,
+  "completed_steps": [],
+  "plan": [],
+  "artifacts": {},
+  "metrics": {},
+  "errors": [
+    {
+      "stage": "task_parser",
+      "error": "Connection error."
+    }
+  ],
+  "human_gates": [],
+  "feasibility": "unknown",
+  "status": "FAILED",
+  "llm_model": "deepseek-chat",
+  "plan_source": "unknown",
+  "report_source": "unknown",
+  "llm_usage": {}
+}

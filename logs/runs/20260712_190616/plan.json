@@ -1,0 +1,71 @@
+{
+  "task_id": "clean_data_task",
+  "feasibility": "feasible",
+  "notes": [
+    "数",
+    "据",
+    "表",
+    "包",
+    "含",
+    "所",
+    "需",
+    "字",
+    "段",
+    "，",
+    "可",
+    "执",
+    "行",
+    "清",
+    "洗",
+    "操",
+    "作",
+    "。"
+  ],
+  "steps": [
+    {
+      "id": "step1",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "step2",
+      "tool": "data_profile",
+      "depends_on": [
+        "step1"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step3",
+      "tool": "clean_table",
+      "depends_on": [
+        "step2"
+      ],
+      "args": {
+        "drop_duplicates": true,
+        "handle_missing": true,
+        "handle_outliers": false,
+        "positive_threshold": 4
+      }
+    },
+    {
+      "id": "step4",
+      "tool": "llm_render_report",
+      "depends_on": [
+        "step3"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

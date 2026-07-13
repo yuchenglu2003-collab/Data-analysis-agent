@@ -1,0 +1,93 @@
+{
+  "task_id": "timeseries_analysis",
+  "feasibility": "feasible",
+  "notes": [
+    "数",
+    "据",
+    "包",
+    "含",
+    "评",
+    "论",
+    "时",
+    "间",
+    "、",
+    "评",
+    "分",
+    "等",
+    "字",
+    "段",
+    "，",
+    "可",
+    "完",
+    "成",
+    "时",
+    "序",
+    "分",
+    "析",
+    "。"
+  ],
+  "steps": [
+    {
+      "id": "step1",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "step2",
+      "tool": "data_profile",
+      "depends_on": [
+        "step1"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step3",
+      "tool": "clean_table",
+      "depends_on": [
+        "step2"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step4",
+      "tool": "eda_timeseries",
+      "depends_on": [
+        "step3"
+      ],
+      "args": {
+        "time_column": "comment_time",
+        "value_column": "stars",
+        "aggregation": "mean",
+        "frequency": "month"
+      }
+    },
+    {
+      "id": "step5",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "step3"
+      ],
+      "args": {}
+    },
+    {
+      "id": "step6",
+      "tool": "llm_render_report",
+      "depends_on": [
+        "step4",
+        "step5"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

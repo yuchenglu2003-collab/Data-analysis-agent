@@ -1,0 +1,10 @@
+2026-07-12 19:06:16,360 [INFO] 开始任务 task_id=pending_llm_parse run_id=20260712_190616 model=deepseek-chat
+2026-07-12 19:06:21,906 [INFO] 执行步骤 step1 -> setup_check args={}
+2026-07-12 19:06:23,268 [INFO] 步骤 step1 完成 success=False elapsed_ms=1361 msg=失败: missing=[], key_ok=False
+2026-07-12 19:06:23,268 [WARNING] 步骤失败，重试 1/2: 缺少依赖或 API 密钥: missing=[], key=未配置有效 DeepSeek API 密钥。请在 UI 输入，或在 .env 设置 DEEPSEEK_API_KEY=sk-...
+2026-07-12 19:06:23,268 [INFO] 执行步骤 step1 -> setup_check args={}
+2026-07-12 19:06:23,268 [INFO] 步骤 step1 完成 success=False elapsed_ms=0 msg=失败: missing=[], key_ok=False
+2026-07-12 19:06:23,268 [WARNING] 步骤失败，重试 2/2: 缺少依赖或 API 密钥: missing=[], key=未配置有效 DeepSeek API 密钥。请在 UI 输入，或在 .env 设置 DEEPSEEK_API_KEY=sk-...
+2026-07-12 19:06:23,268 [INFO] 执行步骤 step1 -> setup_check args={}
+2026-07-12 19:06:23,269 [INFO] 步骤 step1 完成 success=False elapsed_ms=0 msg=失败: missing=[], key_ok=False
+2026-07-12 19:06:23,269 [ERROR] 步骤失败且超过重试: step1 缺少依赖或 API 密钥: missing=[], key=未配置有效 DeepSeek API 密钥。请在 UI 输入，或在 .env 设置 DEEPSEEK_API_KEY=sk-...

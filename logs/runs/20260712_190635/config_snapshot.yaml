@@ -1,0 +1,75 @@
+defaults:
+  anomaly_method: isolation_forest
+  drop_duplicates: true
+  forecast_horizon_days: 30
+  max_score: 5
+  min_score: 1
+  min_text_len: 2
+  models:
+  - nb
+  - rf
+  - xgb
+  positive_threshold: 4
+  vectorizer: tfidf
+llm:
+  allow_rule_fallback: true
+  base_url: https://api.deepseek.com/v1
+  json_mode: true
+  max_retries: 2
+  max_tokens: 4096
+  model: deepseek-chat
+  provider: deepseek
+  required: true
+  temperature: 0.2
+  timeout_sec: 90
+orchestrator:
+  block_without_api_key: true
+  max_retries: 2
+  stop_on_infeasible: true
+paths:
+  artifacts: /Users/lyc/Desktop/美团ai-agent/artifacts
+  clean: /Users/lyc/Desktop/美团ai-agent/data/clean
+  features: /Users/lyc/Desktop/美团ai-agent/data/features
+  logs: /Users/lyc/Desktop/美团ai-agent/logs/runs
+  raw: /Users/lyc/Desktop/美团ai-agent/data/raw
+  tasks: /Users/lyc/Desktop/美团ai-agent/tasks
+project:
+  name: dianping-agent
+  seed: 42
+schema_hints:
+  content:
+  - content
+  - review
+  - comment
+  - text
+  - review_content
+  - cus_comment
+  review_id:
+  - review_id
+  - id
+  - comment_id
+  review_time:
+  - review_time
+  - time
+  - created_at
+  - datetime
+  - date
+  - comment_time
+  score:
+  - score
+  - rating
+  - star
+  - stars
+  - overall
+  shop_id:
+  - shop_id
+  - store_id
+  - poi_id
+  - shopId
+  - shopID
+  user_id:
+  - user_id
+  - uid
+  - member_id
+  - userId
+  - cus_id

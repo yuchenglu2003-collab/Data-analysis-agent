@@ -1,0 +1,12 @@
+2026-07-12 16:26:01,181 [INFO] 开始任务 task_id=清洗一下 run_id=20260712_162601
+2026-07-12 16:26:01,336 [INFO] 执行步骤 setup -> setup_check args={}
+2026-07-12 16:26:01,337 [INFO] 步骤 setup 完成 success=True elapsed_ms=0 msg=环境检查完成
+2026-07-12 16:26:01,338 [INFO] 执行步骤 profile -> data_profile args={}
+2026-07-12 16:26:01,503 [INFO] 步骤 profile 完成 success=True elapsed_ms=165 msg=已探查 1 张表
+2026-07-12 16:26:01,505 [INFO] 执行步骤 clean -> clean_table args={}
+2026-07-12 16:26:01,655 [INFO] 步骤 clean 完成 success=True elapsed_ms=150 msg=清洗完成: 32483 -> 8
+2026-07-12 16:26:01,656 [INFO] 执行步骤 plot -> plot_distributions args={}
+2026-07-12 16:26:01,702 [INFO] 步骤 plot 完成 success=True elapsed_ms=45 msg=生成 2 张分布图
+2026-07-12 16:26:01,703 [INFO] 执行步骤 report -> render_report args={}
+2026-07-12 16:26:01,704 [INFO] 步骤 report 完成 success=True elapsed_ms=0 msg=报告已生成: /Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗一下_report.md
+2026-07-12 16:26:01,705 [INFO] 任务完成

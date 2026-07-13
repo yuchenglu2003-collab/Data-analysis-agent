@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "artifact:report",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_20260712_191735/report.md"
+    },
+    {
+      "name": "artifact:clean_data",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/data/clean/对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势_clean.parquet"
+    },
+    {
+      "name": "clean_row_count>0",
+      "passed": true,
+      "detail": "26819"
+    }
+  ],
+  "warnings": []
+}

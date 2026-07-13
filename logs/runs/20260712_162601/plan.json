@@ -1,0 +1,61 @@
+{
+  "task_id": "清洗一下",
+  "feasibility": "feasible",
+  "notes": [],
+  "steps": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "plot",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "profile",
+        "clean",
+        "plot"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key_prefix": "score_distribution"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

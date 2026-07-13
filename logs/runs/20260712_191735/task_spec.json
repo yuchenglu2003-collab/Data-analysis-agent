@@ -1,0 +1,31 @@
+{
+  "task_id": "对评论数据进行时序分析_探索评论数量或评分随时间的变化趋势",
+  "goal": "对评论数据进行时序分析，探索评论数量或评分随时间的变化趋势。",
+  "deliverables": [
+    "timeseries",
+    "figures"
+  ],
+  "acceptance": {
+    "need_clean_data": true,
+    "figures_required": true
+  },
+  "params": {
+    "time_column": "comment_time",
+    "value_column": "stars",
+    "aggregation": "mean",
+    "frequency": "month",
+    "drop_duplicates": true,
+    "positive_threshold": 4
+  },
+  "report": {
+    "title": "评论评分时序分析报告",
+    "assumptions": [
+      "假设时序分析以月为粒度，聚合评分均值。",
+      "假设缺失的stars值在分析前需要处理（如删除或填充）。"
+    ],
+    "clarifications": [
+      "是否需要按店铺（shopID）分别进行时序分析？",
+      "是否需要对评论数量也进行时序分析？"
+    ]
+  }
+}

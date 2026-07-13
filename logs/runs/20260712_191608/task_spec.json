@@ -1,0 +1,28 @@
+{
+  "task_id": "清洗数据_处理缺失值_异常值_确保数据质量",
+  "goal": "清洗数据，处理缺失值、异常值，确保数据质量",
+  "deliverables": [
+    "clean_data"
+  ],
+  "acceptance": {
+    "need_clean_data": true,
+    "figures_required": false
+  },
+  "params": {
+    "drop_duplicates": true,
+    "handle_missing": true,
+    "handle_outliers": true,
+    "positive_threshold": 4
+  },
+  "report": {
+    "title": "数据清洗报告",
+    "assumptions": [
+      "缺失值处理方式：对于数值型字段（如stars）的缺失值，使用均值填充；对于文本型字段（如cus_comment）的缺失值，使用空字符串填充。",
+      "异常值处理：comment_star字段的取值可能为'sml-str40'等非标准格式，需转换为数值或统一处理。"
+    ],
+    "clarifications": [
+      "comment_star字段的具体含义和取值范围是什么？是否需要转换为数值？",
+      "stars字段的缺失率较高（17.35%），是否采用均值填充或其他策略？"
+    ]
+  }
+}

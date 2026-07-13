@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "artifact:report",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/清洗数据_处理缺失值_异常值_确保数据质量_20260712_191608/report.md"
+    },
+    {
+      "name": "artifact:clean_data",
+      "passed": true,
+      "detail": "/Users/lyc/Desktop/美团ai-agent/data/clean/清洗数据_处理缺失值_异常值_确保数据质量_clean.parquet"
+    },
+    {
+      "name": "clean_row_count>0",
+      "passed": true,
+      "detail": "26819"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "清洗数据",
+  "goal": "清洗数据",
+  "deliverables": [
+    "clean_data"
+  ],
+  "acceptance": {
+    "need_clean_data": true,
+    "figures_required": false
+  },
+  "params": {
+    "drop_duplicates": true,
+    "handle_missing": true,
+    "handle_outliers": false,
+    "positive_threshold": 4
+  },
+  "report": {
+    "title": "数据清洗报告",
+    "assumptions": [
+      "清洗包括处理缺失值、重复值和数据类型转换。",
+      "comment_star 列可能包含非数值字符串，需要处理。",
+      "stars 列缺失率约17%，将根据其他评分列（kouwei, huanjing, fuwu）进行填充或删除。"
+    ],
+    "clarifications": [
+      "comment_star 列的具体含义和有效值范围是什么？",
+      "对于缺失的 stars 值，是否优先使用其他评分列的平均值填充？"
+    ]
+  }
+}

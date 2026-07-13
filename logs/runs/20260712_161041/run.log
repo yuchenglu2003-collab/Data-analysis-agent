@@ -1,0 +1,18 @@
+2026-07-12 16:10:41,390 [INFO] 开始任务 task_id=eda_wordcloud run_id=20260712_161041
+2026-07-12 16:10:41,398 [INFO] 执行步骤 setup -> setup_check args={}
+2026-07-12 16:10:41,949 [INFO] 步骤 setup 完成 success=True elapsed_ms=550 msg=环境检查完成
+2026-07-12 16:10:41,949 [INFO] 执行步骤 profile -> data_profile args={}
+2026-07-12 16:10:41,951 [INFO] 步骤 profile 完成 success=True elapsed_ms=2 msg=已探查 1 张表
+2026-07-12 16:10:41,952 [INFO] 执行步骤 clean -> clean_table args={}
+2026-07-12 16:10:41,978 [INFO] 步骤 clean 完成 success=True elapsed_ms=26 msg=清洗完成: 20 -> 20
+2026-07-12 16:10:41,979 [INFO] 执行步骤 plot -> plot_distributions args={}
+2026-07-12 16:10:42,192 [INFO] 步骤 plot 完成 success=True elapsed_ms=212 msg=生成 3 张分布图
+2026-07-12 16:10:42,194 [INFO] 执行步骤 timeseries -> eda_timeseries args={}
+2026-07-12 16:10:42,241 [INFO] 步骤 timeseries 完成 success=True elapsed_ms=45 msg=时序分析完成
+2026-07-12 16:10:42,242 [INFO] 执行步骤 tokenize -> tokenize_jieba args={}
+2026-07-12 16:10:42,531 [INFO] 步骤 tokenize 完成 success=True elapsed_ms=287 msg=分词完成，词表大小 82
+2026-07-12 16:10:42,532 [INFO] 执行步骤 wordcloud -> make_wordcloud args={}
+2026-07-12 16:10:50,020 [INFO] 步骤 wordcloud 完成 success=True elapsed_ms=7488 msg=词云与关键词结论已生成
+2026-07-12 16:10:50,021 [INFO] 执行步骤 report -> render_report args={}
+2026-07-12 16:10:50,022 [INFO] 步骤 report 完成 success=True elapsed_ms=0 msg=报告已生成: /Users/lyc/Desktop/美团ai-agent/artifacts/reports/eda_wordcloud_report.md
+2026-07-12 16:10:50,022 [INFO] 任务完成

@@ -1,0 +1,64 @@
+defaults:
+  anomaly_method: isolation_forest
+  drop_duplicates: true
+  forecast_horizon_days: 30
+  max_score: 5
+  min_score: 1
+  min_text_len: 2
+  models:
+  - nb
+  - rf
+  - xgb
+  positive_threshold: 4
+  vectorizer: tfidf
+llm:
+  enabled: false
+  model: gpt-4o-mini
+  provider: openai
+  temperature: 0.2
+orchestrator:
+  max_retries: 2
+  stop_on_infeasible: true
+paths:
+  artifacts: /Users/lyc/Desktop/美团ai-agent/artifacts
+  clean: /Users/lyc/Desktop/美团ai-agent/data/clean
+  features: /Users/lyc/Desktop/美团ai-agent/data/features
+  logs: /Users/lyc/Desktop/美团ai-agent/logs/runs
+  raw: /Users/lyc/Desktop/美团ai-agent/data/raw
+  tasks: /Users/lyc/Desktop/美团ai-agent/tasks
+project:
+  name: dianping-agent
+  seed: 42
+schema_hints:
+  content:
+  - content
+  - review
+  - comment
+  - text
+  - review_content
+  review_id:
+  - review_id
+  - id
+  - comment_id
+  review_time:
+  - review_time
+  - time
+  - created_at
+  - datetime
+  - date
+  score:
+  - score
+  - rating
+  - star
+  - stars
+  - overall
+  shop_id:
+  - shop_id
+  - store_id
+  - poi_id
+  - shopId
+  user_id:
+  - user_id
+  - uid
+  - member_id
+  - userId

@@ -1,0 +1,125 @@
+{
+  "run_id": "20260712_161021",
+  "task_id": "eda_wordcloud",
+  "task_file": "/Users/lyc/Desktop/美团ai-agent/tasks/eda_wordcloud.md",
+  "data_inputs": [
+    "/Users/lyc/Desktop/美团ai-agent/data/raw/sample_reviews.csv"
+  ],
+  "current_step": "wordcloud",
+  "completed_steps": [
+    "setup",
+    "profile",
+    "clean",
+    "plot",
+    "timeseries",
+    "tokenize"
+  ],
+  "plan": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "plot",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "timeseries",
+      "tool": "eda_timeseries",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "tokenize",
+      "tool": "tokenize_jieba",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "wordcloud",
+      "tool": "make_wordcloud",
+      "depends_on": [
+        "tokenize"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "timeseries",
+        "tokenize",
+        "wordcloud"
+      ],
+      "args": {}
+    }
+  ],
+  "artifacts": {
+    "setup_report": "/Users/lyc/Desktop/美团ai-agent/artifacts/reports/eda_wordcloud_setup_check.md",
+    "schema_summary": "/Users/lyc/Desktop/美团ai-agent/logs/runs/20260712_161021/schema_summary.json",
+    "clean_data": "/Users/lyc/Desktop/美团ai-agent/data/clean/eda_wordcloud_clean.parquet",
+    "clean_csv": "/Users/lyc/Desktop/美团ai-agent/data/clean/eda_wordcloud_clean.csv",
+    "score_distribution": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_score_distribution.html",
+    "shop_review_count": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_shop_review_count.html",
+    "content_length_distribution": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_content_length_distribution.html",
+    "reviews_over_time": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_reviews_over_time.html",
+    "score_over_time": "/Users/lyc/Desktop/美团ai-agent/artifacts/figures/eda_wordcloud_score_over_time.html",
+    "tokens": "/Users/lyc/Desktop/美团ai-agent/data/features/eda_wordcloud_tokens.csv",
+    "topk_words": "/Users/lyc/Desktop/美团ai-agent/data/features/eda_wordcloud_topk_words.csv"
+  },
+  "metrics": {
+    "missing_packages": 0,
+    "table_count": 1,
+    "primary_rows": 20,
+    "primary_cols": 6,
+    "primary_table_kind": "reviews",
+    "raw_rows": 20,
+    "clean_row_count": 20,
+    "dropped_rows": 0,
+    "dropped_na_rows": 0,
+    "non_null_rate_score": 1.0,
+    "non_null_rate_content": 1.0,
+    "score_mean": 3.75,
+    "score_std": 1.2196310917650468,
+    "score_unique": 5,
+    "shop_count": 5,
+    "content_len_mean": 15.25,
+    "content_len_median": 15.0,
+    "timeseries_days": 20,
+    "timeseries_start": "2024-01-03",
+    "timeseries_end": "2024-02-22",
+    "unique_tokens": 82,
+    "top1_word": "味道",
+    "top1_count": 5
+  },
+  "errors": [],
+  "human_gates": [],
+  "feasibility": "feasible",
+  "status": "EXECUTE"
+}

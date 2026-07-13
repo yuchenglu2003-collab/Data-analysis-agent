@@ -1,0 +1,85 @@
+{
+  "task_id": "清洗并做eda和词云",
+  "feasibility": "feasible",
+  "notes": [],
+  "steps": [
+    {
+      "id": "setup",
+      "tool": "setup_check",
+      "depends_on": [],
+      "args": {}
+    },
+    {
+      "id": "profile",
+      "tool": "data_profile",
+      "depends_on": [
+        "setup"
+      ],
+      "args": {}
+    },
+    {
+      "id": "clean",
+      "tool": "clean_table",
+      "depends_on": [
+        "profile"
+      ],
+      "args": {}
+    },
+    {
+      "id": "plot",
+      "tool": "plot_distributions",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "timeseries",
+      "tool": "eda_timeseries",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "tokenize",
+      "tool": "tokenize_jieba",
+      "depends_on": [
+        "clean"
+      ],
+      "args": {}
+    },
+    {
+      "id": "wordcloud",
+      "tool": "make_wordcloud",
+      "depends_on": [
+        "tokenize"
+      ],
+      "args": {}
+    },
+    {
+      "id": "report",
+      "tool": "render_report",
+      "depends_on": [
+        "timeseries",
+        "tokenize",
+        "wordcloud"
+      ],
+      "args": {}
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "type": "artifact_exists",
+      "key_prefix": "score_distribution"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "report"
+    },
+    {
+      "type": "artifact_exists",
+      "key": "clean_data"
+    }
+  ]
+}

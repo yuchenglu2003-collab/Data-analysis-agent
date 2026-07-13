@@ -1,0 +1,111 @@
+{
+  "tables": [
+    {
+      "path": "/Users/lyc/Desktop/美团ai-agent/data/uploads/20260712_162332/data1.csv",
+      "rows": 32483,
+      "columns": [
+        "cus_id",
+        "comment_time",
+        "comment_star",
+        "cus_comment",
+        "kouwei",
+        "huanjing",
+        "fuwu",
+        "shopID",
+        "stars",
+        "year",
+        "month",
+        "weekday",
+        "hour",
+        "comment_len"
+      ],
+      "dtypes": {
+        "cus_id": "str",
+        "comment_time": "str",
+        "comment_star": "str",
+        "cus_comment": "str",
+        "kouwei": "str",
+        "huanjing": "str",
+        "fuwu": "str",
+        "shopID": "int64",
+        "stars": "float64",
+        "year": "int64",
+        "month": "int64",
+        "weekday": "int64",
+        "hour": "int64",
+        "comment_len": "int64"
+      },
+      "null_rates": {
+        "cus_id": 0.0,
+        "comment_time": 0.0,
+        "comment_star": 0.0,
+        "cus_comment": 0.00027706800480251206,
+        "kouwei": 0.0,
+        "huanjing": 0.0,
+        "fuwu": 0.0,
+        "shopID": 0.0,
+        "stars": 0.17350614167410647,
+        "year": 0.0,
+        "month": 0.0,
+        "weekday": 0.0,
+        "hour": 0.0,
+        "comment_len": 0.0
+      },
+      "sample_rows": [
+        {
+          "cus_id": "迷糊泰迪",
+          "comment_time": "2018-09-20 06:48:00",
+          "comment_star": "sml-str40",
+          "cus_comment": "南信 算是 广州 著名 甜品店 吧 好几个 时间段 路过 都 是 座无虚席 看着 餐单 上 密密麻麻 满满当当 好吃 的 容易 范 选择 困难 症拼桌 的 体验 不是 最好 人多 嘈杂 只想 快点 吃 完 赶紧 撤 自己 到 收银台 点单 服务员 只管 上菜 食物 味道 还是 要点 赞 的",
+          "kouwei": "非常好",
+          "huanjing": "好",
+          "fuwu": "好",
+          "shopID": 518986,
+          "stars": 4.0,
+          "year": 2018,
+          "month": 9,
+          "weekday": 3,
+          "hour": 6,
+          "comment_len": 184
+        },
+        {
+          "cus_id": "稱霸幼稚園",
+          "comment_time": "2018-09-22 21:49:00",
+          "comment_star": "sml-str40",
+          "cus_comment": "中午 吃 完 了 所谓 的 早茶 回去 放下 行李 休息 了 会 就 来 吃 下午茶 了 服务 两层楼 楼下 只能 收 现金 楼上 可以 微信 支付宝 先找 座位 再点 单 环境 人 很多 去 的 那 时候 还 下雨 楼下 楼上 座无虚席 可见 生意 真是 好 啊 芝麻糊 其实 是 芝麻糊 加 了 汤 丸 我 觉得 这个 不太腻 所以 吃 了 挺 多 双皮奶 双皮奶 第一口 的 味道 我 是 很 喜欢 但是 吃 多 了 有点 腻 碗 的 分量 不小 店里 吃 的 挺 多 不过 不饿 也 就 点 了 个 招牌 的 尝尝 再有 机会 去 的话 换 个别 的 尝尝",
+          "kouwei": "很好",
+          "huanjing": "很好",
+          "fuwu": "很好",
+          "shopID": 518986,
+          "stars": 4.0,
+          "year": 2018,
+          "month": 9,
+          "weekday": 5,
+          "hour": 21,
+          "comment_len": 266
+        },
+        {
+          "cus_id": "爱吃的美美侠",
+          "comment_time": "2018-09-22 22:16:00",
+          "comment_star": "sml-str40",
+          "cus_comment": "冲刺 王者 战队 吃遍 蓉城 战队 有 特权 五月份 和 好 朋友 毕业 旅行 来 了 广州 我们 都 是 双皮奶 爱好者 搜到 啦 最火 的 店 吃 完 早茶 就 慢慢 等 这家 店 开门 了 等 吃 的 真的 是 煎熬 哦 九点半 店 一 开门 瞬间 就 人 很多 了 很多 老爷爷 老奶奶 专门 来 吃 一碗 然后 走 人 哈哈 向往 这种 悠闲 的 日子 姜汁 撞奶 喝 不太惯 姜味 真的 好重 啊 喝 着 辣辣的 我们 四人点 了 一碗 都 没 喝完 哈哈 红豆 双皮奶 怎么 说 呢 这边 的 双皮奶 稍微 的 稠 一些 比 酸奶 还要 稠 一些 奶味 很重 吃 起来 蛮香 的 那 平时 吃 的 双皮奶 像 果冻 一样 哈哈 我 还是 更 喜欢 吃 果冻 的 双皮奶 总体 还 不错 的 一家 店 我 觉得 来 广州 算是 要 打卡 的 一家 店",
+          "kouwei": "很好",
+          "huanjing": "很好",
+          "fuwu": "很好",
+          "shopID": 518986,
+          "stars": 4.0,
+          "year": 2018,
+          "month": 9,
+          "weekday": 5,
+          "hour": 22,
+          "comment_len": 341
+        }
+      ],
+      "mapped_columns": {
+        "shopID": "shop_id",
+        "stars": "score"
+      },
+      "table_kind": "reviews"
+    }
+  ]
+}
